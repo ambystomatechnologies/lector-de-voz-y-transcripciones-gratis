@@ -45,7 +45,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Estilos CSS Dark Mode -->
-  <link rel="stylesheet" href="css/style.css?v=1.2">
+  <link rel="stylesheet" href="css/style.css?v=1.3">
 
   <!-- Librerías Externas para Lectura Cliente de Formatos (Sin Servidor) -->
   <!-- SheetJS: Importar y Exportar Diccionarios Excel (.xlsx) -->
@@ -69,37 +69,51 @@
        ========================================================================= -->
   <header class="site-header">
     <div class="header-container">
-      <a href="https://ambystomatechnologies.github.io/" class="brand-wrapper" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.github.io/';">
+      <a href="https://ambystomatechnologies.com/" class="brand-wrapper" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.com/';">
         <div class="brand-icon-box">🔊</div>
         <div class="brand-info">
-          <h1 class="brand-title">Lector de voz &amp; transcripciones<br>Ambystoma Technologies</h1>
+          <h1 class="brand-title" data-i18n="brandTitle">Lector de voz &amp; transcripciones<br>Ambystoma Technologies</h1>
         </div>
       </a>
 
       <!-- Logo Central de Ambystoma Technologies en el espacio disponible con enlace oficial -->
-      <a href="https://ambystomatechnologies.github.io/" class="header-logo-container" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.github.io/';">
+      <a href="https://ambystomatechnologies.com/" class="header-logo-container" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.com/';">
         <img src="logo.png" alt="Ambystoma Technologies - Science and Technology Applications" class="header-brand-logo" style="cursor: pointer; pointer-events: auto;">
       </a>
 
       <!-- Conmutador de Modos: Texto a Voz / Transcribir Audio -->
       <nav class="mode-nav">
         <button id="navBtnTTS" class="mode-btn active" title="Lector de Texto y Ebooks a Voz">
-          <span>🔊</span> <span>Texto a Voz</span>
+          <span>🔊</span> <span data-i18n="navTTS">Texto a Voz</span>
         </button>
         <button id="navBtnTranscribe" class="mode-btn" title="Transcribir Archivos de Audio o Micrófono a Texto">
-          <span>🎙️</span> <span>Transcribir Audio</span>
+          <span>🎙️</span> <span data-i18n="navTranscribe">Transcribir Audio</span>
         </button>
       </nav>
 
       <div class="header-actions">
+        <!-- Botón de Donar / Apoyar Open Source (Idéntico a Portal Ambystoma) -->
+        <button type="button" class="btn-donate-header" id="btn-open-donate" onclick="openDonateModal()" title="Donar / Support Open Source" aria-label="Donar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.2">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span data-i18n="btnDonate">Donar</span>
+        </button>
+
+        <!-- Selector de Idiomas SPA / ENG (Idéntico a Portal Ambystoma) -->
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" id="btn-lang-es" onclick="setLanguage('es', true)" title="Español" aria-label="Español">SPA</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en', true)" title="English" aria-label="English">ENG</button>
+        </div>
+
         <button id="btnOpenDict" class="btn btn-secondary" title="Abrir Diccionario de Pronunciación">
-          <span>📖</span> <span class="hide-mobile">Diccionario</span>
+          <span>📖</span> <span class="hide-mobile" data-i18n="btnDict">Diccionario</span>
         </button>
         <button id="btnOpenAbout" class="btn btn-glass" title="Acerca de Ambystoma Technologies">
-          <span>ℹ️</span> <span class="hide-mobile">About</span>
+          <span>ℹ️</span> <span class="hide-mobile" data-i18n="btnAbout">Acerca de</span>
         </button>
         <button id="btnOpenHelp" class="btn btn-glass" title="Instrucciones y GitHub Pages">
-          <span>❓</span> <span class="hide-mobile">Ayuda</span>
+          <span>❓</span> <span class="hide-mobile" data-i18n="btnHelp">Ayuda</span>
         </button>
       </div>
     </div>
@@ -147,8 +161,8 @@
               <div class="card-title-group">
                 <div class="card-icon">📂</div>
                 <div>
-                  <h2 class="card-title">1 · Cargar Libro o Documento</h2>
-                  <p class="card-subtitle">Formatos: TXT, EPUB, PDF, DOCX, HTML, MD, CSV, SRT, RTF</p>
+                  <h2 class="card-title" data-i18n="ttsStep1Title">1 · Cargar Libro o Documento</h2>
+                  <p class="card-subtitle" data-i18n="ttsStep1Sub">Formatos: TXT, EPUB, PDF, DOCX, HTML, MD, CSV, SRT, RTF</p>
                 </div>
               </div>
             </div>
@@ -157,10 +171,10 @@
             <div class="dropzone" id="dropzone">
               <input type="file" id="fileInput" accept=".txt,.md,.epub,.pdf,.docx,.html,.htm,.csv,.srt,.vtt,.rtf" style="display: none;">
               <div class="dropzone-icon">📥</div>
-              <div class="dropzone-text">
+              <div class="dropzone-text" data-i18n="ttsDropText">
                 <strong>Arrastra y suelta tu archivo aquí</strong> o haz clic para examinar
               </div>
-              <div class="dropzone-formats">
+              <div class="dropzone-formats" data-i18n="ttsDropFormats">
                 PDF · EPUB · DOCX (Word) · TXT · HTML · Markdown · Subtítulos
               </div>
             </div>
@@ -178,21 +192,21 @@
               <div class="card-title-group">
                 <div class="card-icon">📝</div>
                 <div>
-                  <h2 class="card-title">2 · Texto y Vista Previa</h2>
-                  <p class="card-subtitle">Edita o sigue la lectura en tiempo real</p>
+                  <h2 class="card-title" data-i18n="ttsStep2Title">2 · Texto y Vista Previa</h2>
+                  <p class="card-subtitle" data-i18n="ttsStep2Sub">Edita o sigue la lectura en tiempo real</p>
                 </div>
               </div>
 
               <!-- Pestañas para alternar entre edición y modo lectura con resaltado -->
               <div class="view-tabs">
-                <button id="tabEditor" class="tab-btn active" title="Editar texto">✏️ Editor</button>
-                <button id="tabReading" class="tab-btn" title="Modo Lectura con Resaltado">📖 Modo Lectura</button>
+                <button id="tabEditor" class="tab-btn active" title="Editar texto" data-i18n="tabEditor">✏️ Editor</button>
+                <button id="tabReading" class="tab-btn" title="Modo Lectura con Resaltado" data-i18n="tabReading">📖 Modo Lectura</button>
               </div>
             </div>
 
             <!-- Contenedor del Editor de Texto -->
             <div class="text-area-container">
-              <textarea id="mainTextarea" class="main-textarea" placeholder="Escribe o pega aquí el texto que deseas escuchar en voz alta...&#10;También puedes arrastrar o abrir cualquier archivo PDF, EPUB o Word arriba."></textarea>
+              <textarea id="mainTextarea" class="main-textarea" data-i18n-placeholder="textareaPlaceholder" placeholder="Escribe o pega aquí el texto que deseas escuchar en voz alta...&#10;También puedes arrastrar o abrir cualquier archivo PDF, EPUB o Word arriba."></textarea>
               
               <!-- Visor de Lectura Activa con Resaltado Sincronizado -->
               <div id="readingViewer" class="reading-viewer"></div>
@@ -210,13 +224,13 @@
 
               <div class="text-actions-bar">
                 <button id="btnSampleText" class="btn btn-glass btn-sm" title="Cargar texto de prueba con nombres fantásticos">
-                  <span>✨ Ejemplo</span>
+                  <span data-i18n="btnSampleText">✨ Ejemplo</span>
                 </button>
                 <button id="btnCleanText" class="btn btn-glass btn-sm" title="Limpiar saltos innecesarios y caracteres invisibles">
-                  <span>🧹 Limpiar Formato</span>
+                  <span data-i18n="btnCleanText">🧹 Limpiar Formato</span>
                 </button>
                 <button id="btnClearText" class="btn btn-glass btn-sm" title="Borrar todo el texto">
-                  <span>🗑️ Vaciar</span>
+                  <span data-i18n="btnClearText">🗑️ Vaciar</span>
                 </button>
               </div>
             </div>
@@ -235,8 +249,8 @@
               <div class="card-title-group">
                 <div class="card-icon">⚡</div>
                 <div>
-                  <h2 class="card-title">3 · Reproducción de Voz</h2>
-                  <p class="card-subtitle">Control en tiempo real con Web Speech API</p>
+                  <h2 class="card-title" data-i18n="ttsStep3Title">3 · Reproducción de Voz</h2>
+                  <p class="card-subtitle" data-i18n="ttsStep3Sub">Control en tiempo real con Web Speech API</p>
                 </div>
               </div>
 
@@ -253,29 +267,29 @@
 
             <!-- Botón Principal PLAY Grande -->
             <button id="btnBigPlay" class="btn btn-primary big-play-btn">
-              <span>▶</span> <span>Escuchar Texto Ahora</span>
+              <span>▶</span> <span data-i18n="btnBigPlay">Escuchar Texto Ahora</span>
             </button>
 
             <!-- Fila de Controles Secundarios: Pausa, Reanudar, Detener, Saltar Frases -->
             <div class="playback-controls-row">
               <button id="btnPause" class="btn btn-secondary" title="Pausar lectura">
-                <span>⏸</span> <span>Pausar</span>
+                <span>⏸</span> <span data-i18n="btnPause">Pausar</span>
               </button>
               <button id="btnResume" class="btn btn-secondary" title="Reanudar lectura">
-                <span>⏯</span> <span>Reanudar</span>
+                <span>⏯</span> <span data-i18n="btnResume">Reanudar</span>
               </button>
               <button id="btnPrev" class="btn btn-secondary" title="Frase anterior">
-                <span>⏮</span> <span>Anterior</span>
+                <span>⏮</span> <span data-i18n="btnPrev">Anterior</span>
               </button>
               <button id="btnNext" class="btn btn-secondary" title="Siguiente frase">
-                <span>⏭</span> <span>Siguiente</span>
+                <span>⏭</span> <span data-i18n="btnNext">Siguiente</span>
               </button>
             </div>
 
             <!-- Botón de Parada Total -->
             <div style="margin-bottom: 0.85rem;">
               <button id="btnStop" class="btn btn-glass" style="width: 100%;" title="Detener reproducción por completo">
-                <span>⏹</span> <span>Detener por Completo</span>
+                <span>⏹</span> <span data-i18n="btnStop">Detener por Completo</span>
               </button>
             </div>
 
@@ -303,8 +317,8 @@
               <div class="card-title-group">
                 <div class="card-icon">🎙️</div>
                 <div>
-                  <h2 class="card-title">4 · Ajustes de Voz</h2>
-                  <p class="card-subtitle">Personaliza acento, velocidad y entonación</p>
+                  <h2 class="card-title" data-i18n="ttsStep4Title">4 · Ajustes de Voz</h2>
+                  <p class="card-subtitle" data-i18n="ttsStep4Sub">Personaliza acento, velocidad y entonación</p>
                 </div>
               </div>
             </div>
@@ -318,17 +332,17 @@
             <!-- Filtro por País / Acento -->
             <div class="form-group">
               <label class="form-label" for="localeFilter">
-                <span>Acento o País:</span>
+                <span data-i18n="lblLocale">Acento o País:</span>
               </label>
               <select id="localeFilter" class="select-control">
-                <option value="ALL">Todos los acentos</option>
+                <option value="ALL" data-i18n="optAllLocales">Todos los acentos</option>
               </select>
             </div>
 
             <!-- Selector de Voz -->
             <div class="form-group">
               <label class="form-label" for="voiceSelect">
-                <span>Voz en Español:</span>
+                <span data-i18n="lblVoice">Voz en Español:</span>
               </label>
               <select id="voiceSelect" class="select-control">
                 <option value="">Cargando voces del navegador...</option>
@@ -338,7 +352,7 @@
             <!-- Control de Velocidad (Rate) -->
             <div class="form-group">
               <div class="form-label">
-                <span>Velocidad de Lectura:</span>
+                <span data-i18n="lblRate">Velocidad de Lectura:</span>
                 <span class="val-badge" id="rateVal">1.0x</span>
               </div>
               <input type="range" id="rateSlider" class="slider-control" min="0.5" max="2.0" step="0.1" value="1.0">
@@ -347,7 +361,7 @@
             <!-- Control de Tono (Pitch) -->
             <div class="form-group">
               <div class="form-label">
-                <span>Tono de Voz:</span>
+                <span data-i18n="lblPitch">Tono de Voz:</span>
                 <span class="val-badge" id="pitchVal">1.0</span>
               </div>
               <input type="range" id="pitchSlider" class="slider-control" min="0.5" max="1.5" step="0.1" value="1.0">
@@ -356,7 +370,7 @@
             <!-- Control de Volumen -->
             <div class="form-group">
               <div class="form-label">
-                <span>Volumen:</span>
+                <span data-i18n="lblVolume">Volumen:</span>
                 <span class="val-badge" id="volumeVal">100%</span>
               </div>
               <input type="range" id="volumeSlider" class="slider-control" min="0.0" max="1.0" step="0.05" value="1.0">
@@ -369,19 +383,19 @@
               <div class="card-title-group">
                 <div class="card-icon">📚</div>
                 <div>
-                  <h2 class="card-title">5 · Diccionario Fonético</h2>
-                  <p class="card-subtitle">Corrige nombres y palabras (ej. apple → apel)</p>
+                  <h2 class="card-title" data-i18n="ttsStep5Title">5 · Diccionario Fonético</h2>
+                  <p class="card-subtitle" data-i18n="ttsStep5Sub">Corrige nombres y palabras (ej. apple → apel)</p>
                 </div>
               </div>
             </div>
 
             <div class="dict-summary-card">
               <div class="dict-counter">
-                <span>Reglas activas:</span>
+                <span data-i18n="lblActiveRules">Reglas activas:</span>
                 <span class="dict-badge" id="dictCountBadge">56 reglas</span>
               </div>
               <button class="btn btn-secondary btn-sm" onclick="document.getElementById('btnOpenDict').click()">
-                <span>Administrar</span>
+                <span data-i18n="btnManageDict">Administrar</span>
               </button>
             </div>
           </div>
@@ -391,8 +405,8 @@
             <!-- Campo para Elegir o Modificar el Nombre del Audio -->
             <div class="form-group" style="margin-bottom: 0.85rem;">
               <label for="ttsOutputFilename" class="form-label" style="font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem;">
-                <span style="display: flex; align-items: center; gap: 0.35rem;">🏷️ <span>Nombre del archivo de audio:</span></span>
-                <small style="color: var(--text-muted); font-size: 0.72rem;">(Editable antes de descargar)</small>
+                <span style="display: flex; align-items: center; gap: 0.35rem;">🏷️ <span data-i18n="lblAudioFilename">Nombre del archivo de audio:</span></span>
+                <small style="color: var(--text-muted); font-size: 0.72rem;" data-i18n="lblAudioFilenameHint">(Editable antes de descargar)</small>
               </label>
               <div style="display: flex; align-items: center; background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden; width: 100%;">
                 <input type="text" id="ttsOutputFilename" value="audio_sintetizado" placeholder="nombre_del_audio" style="flex: 1; padding: 0.65rem 0.85rem; background: transparent; border: none; color: #f8fafc; font-size: 0.92rem; outline: none; font-family: inherit;">
@@ -401,7 +415,7 @@
             </div>
 
             <button id="btnDownloadAudio" class="btn btn-accent" style="width: 100%; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.25rem;">
-              <span id="downloadBtnIcon">💾</span> <span id="downloadBtnText">Descargar Archivo de Audio</span>
+              <span id="downloadBtnIcon">💾</span> <span id="downloadBtnText" data-i18n="btnDownloadAudio">Descargar Archivo de Audio</span>
             </button>
 
             <!-- Indicador y Barra de Carga Animada mientras se procesa el audio -->
@@ -417,7 +431,7 @@
               </div>
             </div>
 
-            <small id="downloadSubtext" style="display: block; margin-top: 0.45rem; color: var(--text-muted); font-size: 0.72rem; text-align: center;">
+            <small id="downloadSubtext" style="display: block; margin-top: 0.45rem; color: var(--text-muted); font-size: 0.72rem; text-align: center;" data-i18n="downloadSubtext">
               Guarda el audio sintetizado (.mp3 / .wav) con los ajustes y pronunciación actual
             </small>
           </div>
@@ -458,8 +472,8 @@
               <div class="card-title-group">
                 <div class="card-icon" style="background: rgba(244, 63, 94, 0.15); color: #fb7185;">🎵</div>
                 <div>
-                  <h2 class="card-title">1 · Cargar Archivo de Audio</h2>
-                  <p class="card-subtitle">Formatos: MP3, WAV, M4A, OGG, FLAC, WEBM, AAC</p>
+                  <h2 class="card-title" data-i18n="trStep1Title">1 · Cargar Archivo de Audio</h2>
+                  <p class="card-subtitle" data-i18n="trStep1Sub">Formatos: MP3, WAV, M4A, OGG, FLAC, WEBM, AAC</p>
                 </div>
               </div>
             </div>
@@ -470,10 +484,10 @@
             <!-- Dropzone para Múltiples Archivos de Audio -->
             <div class="dropzone" id="audioDropzone" style="border-color: rgba(244, 63, 94, 0.35); cursor: pointer;">
               <div class="dropzone-icon" style="color: #fb7185;">🎙️</div>
-              <div class="dropzone-text">
+              <div class="dropzone-text" data-i18n="trDropText">
                 <strong>Arrastra tus archivos de audio aquí</strong> o haz clic para examinar
               </div>
-              <div class="dropzone-formats">
+              <div class="dropzone-formats" data-i18n="trDropFormats">
                 MP3 · WAV · M4A · OGG · FLAC · AAC · WMA (Sube múltiples archivos a la vez)
               </div>
             </div>
@@ -484,7 +498,7 @@
                 <span id="audioFilesCountBadge" style="font-size: 0.82rem; font-weight: 700; color: #fb7185;">
                   0 archivos seleccionados
                 </span>
-                <button type="button" id="btnClearAudioFiles" class="btn btn-glass btn-sm" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; color: #94a3b8;" title="Quitar todos los audios">
+                <button type="button" id="btnClearAudioFiles" class="btn btn-glass btn-sm" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; color: #94a3b8;" title="Quitar todos los audios" data-i18n="btnClearAudioFiles">
                   Vaciar lista
                 </button>
               </div>
@@ -495,7 +509,7 @@
 
             <!-- Reproductor de Audio Opcional -->
             <div id="audioPlayerWrapper" class="audio-player-container" style="display: none; margin-top: 0.75rem;">
-              <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.3rem;">Reproductor previo:</div>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.3rem;" data-i18n="lblAudioPreview">Reproductor previo:</div>
               <audio id="audioPreviewPlayer" controls style="width: 100%;"></audio>
             </div>
 
@@ -503,7 +517,7 @@
             <div id="fileTranscribeActionWrapper" style="margin-top: 1rem;">
               <button id="btnTranscribeFile" class="btn btn-primary" style="width: 100%; justify-content: center; gap: 0.5rem; padding: 0.8rem 1.2rem; font-size: 0.95rem; font-weight: 600; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);">
                 <span id="btnTranscribeFileIcon">⚡</span>
-                <span id="btnTranscribeFileText">Proceder a Transcribir Archivos</span>
+                <span id="btnTranscribeFileText" data-i18n="btnTranscribeFile">Proceder a Transcribir Archivos</span>
               </button>
 
               <!-- Indicador de Carga y Progreso REAL de la Transcripción -->
@@ -541,8 +555,8 @@
               <div class="card-title-group">
                 <div class="card-icon">🎙️</div>
                 <div>
-                  <h2 class="card-title">2 · Dictado / Grabación en Vivo</h2>
-                  <p class="card-subtitle">Transcribe reuniones, notas de voz o dictados al instante</p>
+                  <h2 class="card-title" data-i18n="trStep2Title">2 · Dictado / Grabación en Vivo</h2>
+                  <p class="card-subtitle" data-i18n="trStep2Sub">Transcribe reuniones, notas de voz o dictados al instante</p>
                 </div>
               </div>
               <div class="status-indicator">
@@ -553,17 +567,17 @@
 
             <!-- Botón Grande de Grabación / Transcripción -->
             <button id="btnToggleRecord" class="btn record-btn">
-              <span>🎙️</span> <span id="btnRecordText">Iniciar Grabación y Transcripción</span>
+              <span>🎙️</span> <span id="btnRecordText" data-i18n="btnRecordStart">Iniciar Grabación y Transcripción</span>
             </button>
 
             <!-- Selector Rápido de Hablante Activo -->
             <div class="speaker-selector-row">
-              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Hablante Activo:</span>
-              <button id="btnSpeaker1" class="speaker-btn active spk-1">🗣️ Hablante 1</button>
-              <button id="btnSpeaker2" class="speaker-btn spk-2">🗣️ Hablante 2</button>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;" data-i18n="lblActiveSpeaker">Hablante Activo:</span>
+              <button id="btnSpeaker1" class="speaker-btn active spk-1" data-i18n="btnSpeaker1">🗣️ Hablante 1</button>
+              <button id="btnSpeaker2" class="speaker-btn spk-2" data-i18n="btnSpeaker2">🗣️ Hablante 2</button>
             </div>
             
-            <p style="font-size: 0.75rem; color: var(--text-muted);">
+            <p style="font-size: 0.75rem; color: var(--text-muted);" data-i18n="speakerTip">
               💡 Puedes alternar entre Hablante 1 y Hablante 2 mientras hablas para clasificar el diálogo.
             </p>
           </div>
@@ -577,15 +591,15 @@
               <div class="card-title-group">
                 <div class="card-icon">⚙️</div>
                 <div>
-                  <h2 class="card-title">3 · Configuración de Transcripción</h2>
-                  <p class="card-subtitle">Formato de salida y diferenciación</p>
+                  <h2 class="card-title" data-i18n="trStep3Title">3 · Configuración de Transcripción</h2>
+                  <p class="card-subtitle" data-i18n="trStep3Sub">Formato de salida y diferenciación</p>
                 </div>
               </div>
             </div>
 
             <div class="transcribe-options-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
               <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label" for="transcribeLangSelect">Idioma del Audio:</label>
+                <label class="form-label" for="transcribeLangSelect" data-i18n="lblAudioLang">Idioma del Audio:</label>
                 <select id="transcribeLangSelect" class="select-control">
                   <option value="es-CR">Costa Rica (es-CR) 🇨🇷</option>
                   <option value="es-ES">España (es-ES) 🇪🇸</option>
@@ -616,11 +630,11 @@
               <div style="display: flex; flex-direction: column; justify-content: center; gap: 0.4rem;">
                 <label class="checkbox-label">
                   <input type="checkbox" id="chkDifferentiateSpeakers" checked>
-                  <span>Diferenciar Hablantes</span>
+                  <span data-i18n="chkSpeakers">Diferenciar Hablantes</span>
                 </label>
                 <label class="checkbox-label">
                   <input type="checkbox" id="chkIncludeTimestamps" checked>
-                  <span>Marcas de tiempo [MM:SS]</span>
+                  <span data-i18n="chkTimestamps">Marcas de tiempo [MM:SS]</span>
                 </label>
               </div>
             </div>
@@ -632,8 +646,8 @@
               <div class="card-title-group">
                 <div class="card-icon">📄</div>
                 <div>
-                  <h2 class="card-title">4 · Texto Transcrito</h2>
-                  <p class="card-subtitle">Resultado generado en tiempo real</p>
+                  <h2 class="card-title" data-i18n="trStep4Title">4 · Texto Transcrito</h2>
+                  <p class="card-subtitle" data-i18n="trStep4Sub">Resultado generado en tiempo real</p>
                 </div>
               </div>
               <div id="transcribeWordCount" style="font-size: 0.8rem; color: var(--text-muted);">
@@ -642,18 +656,18 @@
             </div>
 
             <!-- Área de Texto de la Transcripción -->
-            <textarea id="transcriptionOutput" class="transcription-textarea" placeholder="Aquí aparecerá el texto transcrito de tu audio o dictado...&#10;&#10;Ejemplo con formato:&#10;[00:03] Hablante 1: Buenos días, comenzamos la sesión.&#10;[00:07] Hablante 2: Perfecto, revisemos los puntos acordados."></textarea>
+            <textarea id="transcriptionOutput" class="transcription-textarea" data-i18n-placeholder="transcriptPlaceholder" placeholder="Aquí aparecerá el texto transcrito de tu audio o dictado...&#10;&#10;Ejemplo con formato:&#10;[00:03] Hablante 1: Buenos días, comenzamos la sesión.&#10;[00:07] Hablante 2: Perfecto, revisemos los puntos acordados."></textarea>
 
             <!-- Acciones y Exportación -->
             <div class="transcribe-actions-row" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.85rem;">
               <button id="btnExportTxt" class="btn btn-primary btn-sm" title="Guardar transcripción como archivo .txt">
-                <span>💾</span> <span>Guardar en .TXT</span>
+                <span>💾</span> <span data-i18n="btnExportTxt">Guardar en .TXT</span>
               </button>
               <button id="btnCopyTranscript" class="btn btn-secondary btn-sm" title="Copiar texto al portapapeles">
-                <span>📋</span> <span>Copiar</span>
+                <span>📋</span> <span data-i18n="btnCopyTranscript">Copiar</span>
               </button>
               <button id="btnSendToTTS" class="btn btn-accent btn-sm" title="Enviar este texto al Lector de Voz para escucharlo">
-                <span>🔊</span> <span>Enviar a Texto a Voz ➔</span>
+                <span>🔊</span> <span data-i18n="btnSendToTTS">Enviar a Texto a Voz ➔</span>
               </button>
               <button id="btnClearTranscript" class="btn btn-glass btn-sm" style="margin-left: auto;" title="Limpiar transcripción">
                 <span>🗑️</span>
@@ -695,8 +709,8 @@
         <div class="card-title-group">
           <div class="card-icon">📖</div>
           <div>
-            <h2 class="card-title">Diccionario de Pronunciación Personalizada</h2>
-            <p class="card-subtitle">Evita deletreos en nombres extraños de libros y fantasía</p>
+            <h2 class="card-title" data-i18n="dictModalTitle">Diccionario de Pronunciación Personalizada</h2>
+            <p class="card-subtitle" data-i18n="dictModalSub">Evita deletreos en nombres extraños de libros y fantasía</p>
           </div>
         </div>
         <button id="btnCloseDict" class="btn btn-glass btn-icon" title="Cerrar modal">✕</button>
@@ -705,16 +719,16 @@
       <div class="modal-body">
         <!-- Formulario para Agregar Nueva Regla -->
         <div class="dict-input-row">
-          <input type="text" id="inputWritten" class="input-control" placeholder="Texto en el libro (ej. apple)">
-          <input type="text" id="inputSpoken" class="input-control" placeholder="Cómo debe sonar (ej. apel)">
+          <input type="text" id="inputWritten" class="input-control" data-i18n-placeholder="inputWrittenPh" placeholder="Texto en el libro (ej. apple)">
+          <input type="text" id="inputSpoken" class="input-control" data-i18n-placeholder="inputSpokenPh" placeholder="Cómo debe sonar (ej. apel)">
           <button id="btnAddRule" class="btn btn-primary">
-            <span>+ Agregar</span>
+            <span data-i18n="btnAddRule">+ Agregar</span>
           </button>
         </div>
 
         <!-- Búsqueda rápida en el diccionario -->
         <div style="margin-bottom: 0.75rem;">
-          <input type="text" id="dictSearch" class="input-control" style="width: 100%;" placeholder="🔍 Buscar regla en el diccionario...">
+          <input type="text" id="dictSearch" class="input-control" style="width: 100%;" data-i18n-placeholder="dictSearchPh" placeholder="🔍 Buscar regla en el diccionario...">
         </div>
 
         <!-- Tabla con las Reglas -->
@@ -722,9 +736,9 @@
           <table class="dict-table">
             <thead>
               <tr>
-                <th>Texto en el Libro</th>
-                <th>Cómo debe sonar (Fonética)</th>
-                <th style="width: 60px; text-align: right;">Acción</th>
+                <th data-i18n="thWritten">Texto en el Libro</th>
+                <th data-i18n="thSpoken">Cómo debe sonar (Fonética)</th>
+                <th style="width: 60px; text-align: right;" data-i18n="thAction">Acción</th>
               </tr>
             </thead>
             <tbody id="dictTableBody">
@@ -738,17 +752,17 @@
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
           <input type="file" id="excelFileInput" accept=".xlsx,.xls" style="display: none;">
           <button id="btnImportExcel" class="btn btn-secondary btn-sm" title="Importar archivo .xlsx con columnas Texto y Fonética">
-            <span>📥 Importar Excel</span>
+            <span data-i18n="btnImportExcel">📥 Importar Excel</span>
           </button>
           <button id="btnExportExcel" class="btn btn-glass btn-sm" title="Exportar diccionario actual a Excel">
-            <span>📤 Exportar Excel</span>
+            <span data-i18n="btnExportExcel">📤 Exportar Excel</span>
           </button>
           <button id="btnExportJSON" class="btn btn-glass btn-sm" title="Exportar diccionario como JSON">
-            <span>💾 Exportar JSON</span>
+            <span data-i18n="btnExportJSON">💾 Exportar JSON</span>
           </button>
         </div>
         <button id="btnResetDict" class="btn btn-danger btn-sm" title="Restablecer diccionario a valores iniciales">
-          <span>Restablecer</span>
+          <span data-i18n="btnResetDict">Restablecer</span>
         </button>
       </div>
     </div>
@@ -817,7 +831,7 @@
         <div class="card-title-group">
           <div class="card-icon" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">🦎</div>
           <div>
-            <h2 class="card-title">Acerca de Ambystoma Pro</h2>
+            <h2 class="card-title" data-i18n="aboutModalTitle">Acerca de Ambystoma Pro</h2>
             <p class="card-subtitle">Ambystoma Technologies · Science and Technology Applications</p>
           </div>
         </div>
@@ -826,16 +840,16 @@
 
       <div class="modal-body">
         <div style="text-align: center; margin-bottom: 1.25rem;">
-          <a href="https://ambystomatechnologies.github.io/" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.github.io/';" style="display: inline-block; cursor: pointer; text-decoration: none;">
+          <a href="https://ambystomatechnologies.com/" title="Ambystoma Technologies - Ir al sitio principal" onclick="window.location.href='https://ambystomatechnologies.com/';" style="display: inline-block; cursor: pointer; text-decoration: none;">
             <img src="logo.png" alt="Ambystoma Technologies" style="max-height: 54px; max-width: 90%; object-fit: contain; margin-bottom: 0.75rem; cursor: pointer;">
           </a>
           <h3 style="color: #f8fafc; font-size: 1.15rem; margin-bottom: 0.25rem;">Lector de voz &amp; transcripciones Ambystoma Pro</h3>
-          <p style="color: var(--text-secondary); font-size: 0.88rem;">
+          <p style="color: var(--text-secondary); font-size: 0.88rem;" data-i18n="aboutBuiltBy">
             Herramienta desarrollada por <strong>Ambystoma Technologies</strong>.
           </p>
           <div style="margin-top: 0.85rem;">
-            <a href="mailto:ambystomatechnologies@gmail.com" class="about-contact-box" title="Enviar correo a Ambystoma Technologies">
-              <span>✉️</span> <span>ambystomatechnologies@gmail.com</span>
+            <a href="mailto:contact@ambystomatechnologies.com" class="about-contact-box" title="Enviar correo a Ambystoma Technologies">
+              <span>✉️</span> <span>contact@ambystomatechnologies.com</span>
             </a>
           </div>
         </div>
@@ -843,9 +857,9 @@
         <!-- Aviso Destacado de Uso Totalmente Gratuito -->
         <div class="about-free-banner" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1rem; text-align: left;">
           <h4 style="color: #34d399; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.4rem; font-size: 0.95rem;">
-            <span>✨</span> <span>Herramienta y Sitio Web 100% Totalmente Gratuito</span>
+            <span>✨</span> <span data-i18n="aboutFreeTitle">Herramienta y Sitio Web 100% Totalmente Gratuito</span>
           </h4>
-          <p style="color: #e2e8f0; font-size: 0.84rem; line-height: 1.5; margin: 0;">
+          <p style="color: #e2e8f0; font-size: 0.84rem; line-height: 1.5; margin: 0;" data-i18n="aboutFreeDesc">
             El uso de esta plataforma es <strong>completamente gratuito y de libre acceso</strong>. No requiere ningún tipo de registro, no contiene suscripciones de pago ni tarifas ocultas. Puedes leer libros, novelas y documentos ilimitados, transcribir tus audios o dictados y descargar tus archivos de audio de forma totalmente gratuita.
           </p>
         </div>
@@ -853,28 +867,203 @@
         <!-- Descargo de Responsabilidad y Privacidad Absoluta -->
         <div class="about-disclaimer">
           <h4 style="color: #38bdf8; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
-            <span>🔒</span> <span>100% Privado y Procesamiento Local en tu Dispositivo</span>
+            <span>🔒</span> <span data-i18n="aboutPrivTitle">100% Privado y Procesamiento Local en tu Dispositivo</span>
           </h4>
-          <p style="margin-bottom: 0.85rem;">
+          <p style="margin-bottom: 0.85rem;" data-i18n="aboutPrivDesc">
             Esta herramienta opera de manera <strong>estrictamente local</strong> en el navegador de tu computadora o teléfono celular. Todos los archivos (documentos PDF, libros EPUB, archivos Word DOCX, audios o dictados de voz) se procesan directamente en la memoria de tu dispositivo mediante las APIs nativas del navegador (Web Speech API, PDF.js, Mammoth.js, JSZip). <strong>Ningún archivo, texto o audio se envía, recopila, transmite o almacena en servidores externos</strong>, garantizando confidencialidad y privacidad absoluta.
           </p>
 
           <h4 style="color: #fb7185; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
-            <span>⚖️</span> <span>Exención y Descargo de Responsabilidad por Derechos de Autor</span>
+            <span>⚖️</span> <span data-i18n="aboutLegalTitle">Exención y Descargo de Responsabilidad por Derechos de Autor</span>
           </h4>
-          <p style="margin-bottom: 0.5rem;">
+          <p style="margin-bottom: 0.5rem;" data-i18n="aboutLegalDesc1">
             <strong>Ambystoma Technologies</strong> pone a disposición esta plataforma como una herramienta neutra de asistencia tecnológica, lectura y transcripción. <strong>Ambystoma Technologies no se hace responsable por el contenido, procedencia o posibles infracciones a las leyes de propiedad intelectual o derechos de autor</strong> derivadas de los archivos, libros, textos o audios que los usuarios decidan cargar, procesar o sintetizar.
           </p>
-          <p>
+          <p data-i18n="aboutLegalDesc2">
             El usuario asume toda la responsabilidad legal respecto al material que utiliza en esta aplicación y declara contar con los derechos, permisos o excepciones de uso personal necesarias para su utilización.
           </p>
         </div>
       </div>
 
       <div class="modal-footer" style="justify-content: flex-end;">
-        <button class="btn btn-primary" onclick="document.getElementById('aboutModal').classList.remove('open')">
+        <button class="btn btn-primary" onclick="document.getElementById('aboutModal').classList.remove('open')" data-i18n="btnGotIt">
           Entendido
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Donaciones y Apoyo Open Source (Idéntico a Portal Ambystoma) -->
+  <div id="donate-modal" class="donate-modal-overlay" style="display: none;" onclick="closeDonateModalOnBackdrop(event)">
+    <div class="donate-modal-card">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <div class="modal-app-logo donate-logo-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="badge-license free-app" style="margin-bottom: 0.25rem; display: inline-block;" data-i18n="donateModalBadge">COMUNIDAD Y OPEN SOURCE</span>
+            <h3 class="modal-title" data-i18n="donateModalTitle">Apoyar a Ambystoma Technologies</h3>
+            <p class="modal-subtitle" data-i18n="donateModalSubtitle">Impulsando la ciencia abierta, herramientas gratuitas y tecnología de vanguardia</p>
+          </div>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeDonateModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="donate-intro-box">
+          <p data-i18n="donateModalIntro">
+            En <strong>Ambystoma Technologies</strong>, además de desarrollar soluciones tecnológicas y científicas a medida, creemos firmemente en democratizar el acceso al conocimiento y la computación. Por ello, dedicamos gran parte de nuestro esfuerzo a crear y mantener <strong>herramientas 100% gratuitas y de código abierto (Open Source)</strong> para estudiantes, investigadores y laboratorios de todo el mundo.<br><br>
+            Las donaciones nos permiten costear servidores, acelerar nuevas utilidades públicas y mantener vivas y actualizadas las herramientas disponibles. ¡Tu aporte voluntario hace una gran diferencia en la comunidad!
+          </p>
+        </div>
+
+        <div class="donate-grid">
+          <div class="donate-card donate-card-paypal">
+            <div class="donate-card-header">
+              <div class="donate-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.79.79 0 0 1 .78-.667h6.638c3.27 0 5.688 1.48 5.474 4.885-.187 2.977-2.023 5.097-4.887 5.097H9.722l-1.09 5.86a.642.642 0 0 1-.633.542h-.923v1.899zM19.86 7.64c-.314-1.99-1.92-3.14-4.52-3.14H8.7a.79.79 0 0 0-.78.667L4.814 20.597a.641.641 0 0 0 .633.74h4.606a.641.641 0 0 0 .633-.542l1.09-5.86h3.227c2.864 0 4.7-2.12 4.887-5.097.04-.64.01-1.25-.03-1.8z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="donate-card-region" data-i18n="donateGlobalRegion">De cualquier parte del mundo</span>
+                <h4 class="donate-card-title" data-i18n="donateGlobalTitle">PayPal Internacional</h4>
+              </div>
+            </div>
+
+            <div class="donate-info-box">
+              <span class="donate-info-label" data-i18n="donateGlobalLabel">Cuenta / Correo de PayPal:</span>
+              <span class="donate-info-val">antoniovangritte@gmail.com</span>
+            </div>
+
+            <div class="donate-actions">
+              <button type="button" class="btn-donate-action" onclick="copyToClipboard('antoniovangritte@gmail.com', this, '¡Copiado! ✓', 'Copiar Correo')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-i18n="donateCopyEmail">Copiar Correo</span>
+              </button>
+              <a href="https://www.paypal.com/signin" target="_blank" rel="noopener noreferrer" class="btn-donate-action btn-donate-primary-link" data-i18n="donateOpenPaypal">
+                Ir a PayPal ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="donate-card donate-card-mp">
+            <div class="donate-card-header">
+              <div class="donate-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </div>
+              <div>
+                <span class="donate-card-region" data-i18n="donateArgRegion">Desde Argentina</span>
+                <h4 class="donate-card-title" data-i18n="donateArgTitle">Mercado Pago</h4>
+              </div>
+            </div>
+
+            <div class="donate-info-box">
+              <span class="donate-info-label" data-i18n="donateArgSubLabel">Aporte mensual automático:</span>
+              <p style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.5; margin: 0.15rem 0 0;" data-i18n="donateArgSubDesc">
+                Apoya mes a mes de forma automática el desarrollo de herramientas científicas gratuitas y Open Source de Ambystoma Technologies. Puedes pausar o cancelar cuando quieras.
+              </p>
+            </div>
+
+            <div class="donate-actions">
+              <a href="https://mpago.la/1J3RHkJ" target="_blank" rel="noopener noreferrer" class="btn-donate-action btn-donate-mp-link">
+                <span data-i18n="donateMpBtn">💙 Aportar mensualmente con Mercado Pago ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="donate-card donate-card-crypto">
+            <div class="donate-card-header">
+              <div style="display: flex; align-items: center; gap: 0.85rem;">
+                <div class="donate-card-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9 8h4.5a2 2 0 0 1 0 4H9m0 0h5a2.5 2.5 0 0 1 0 5H9m0-9v10m3-12v2m0 8v2m-3-12v2m0 8v2"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="donate-card-region" data-i18n="donateCryptoRegion">Descentralizado / Web3</span>
+                  <h4 class="donate-card-title" data-i18n="donateCryptoTitle">Criptomonedas</h4>
+                </div>
+              </div>
+              <div class="donate-crypto-tabs">
+                <button type="button" class="donate-crypto-tab-btn active" data-crypto="btc" onclick="switchCryptoTab('btc')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 14.09c-.3.07-.63.11-.97.11v1.3h-1.08v-1.28c-.28 0-.57-.02-.85-.05v1.33H9.43v-1.36c-.22-.03-.43-.07-.62-.12l-1.39.55-.42-1.04.88-.35c.16-.06.27-.22.25-.39L7.3 11.2c-.01-.08-.06-.15-.13-.18L6.2 10.6l.42-1.05 1.34.54c.2-.07.41-.13.64-.17V8.65h1.08v1.23c.27.02.53.05.79.09V8.65h1.08v1.34c1.66.19 2.76.99 2.65 2.45-.07.96-.64 1.58-1.49 1.87.98.37 1.45 1.15 1.3 2.28-.18 1.44-1.39 2.06-2.65 2.15v1.35zm-.33-4.73c.73 0 1.25-.26 1.3-1.02.06-.77-.45-1.05-1.22-1.08l-.83-.03-.26 2.13h1.01zm.26 3.19c.89 0 1.48-.3 1.54-1.18.06-.9-.55-1.22-1.46-1.24l-1.15-.04-.32 2.46h1.39z"/>
+                  </svg>
+                  <span data-i18n="donateCryptoTabBtc">Bitcoin (BTC)</span>
+                </button>
+                <button type="button" class="donate-crypto-tab-btn" data-crypto="eth" onclick="switchCryptoTab('eth')">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.944 17.97L4.5 13.658 11.944 24l7.444-10.342-7.444 4.312zm.056-17.97L4.556 12.37l7.444 4.398 7.444-4.398L12 0zm0 14.81L6.208 11.39 12 2.873l5.792 8.517L12 14.81z"/>
+                  </svg>
+                  <span data-i18n="donateCryptoTabEth">Ethereum (ETH)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="donate-crypto-panel active" data-crypto-panel="btc">
+              <div class="donate-info-box" style="cursor: pointer;" onclick="copyToClipboard('bc1qrng39d9zcc2wyh32rts324jq62qrgp3l4kygxl', document.getElementById('btn-copy-btc'), '¡Dirección copiada! ✓', 'Copiar Dirección BTC')" title="Clic para copiar dirección">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="donate-info-label" data-i18n="donateCryptoBtcLabel">Dirección BTC (Native SegWit · BIP-84):</span>
+                  <span style="font-size: 0.72rem; color: #f7931a; font-weight: 700; letter-spacing: 0.05em;">BIP-84</span>
+                </div>
+                <span class="donate-info-val donate-crypto-address">bc1qrng39d9zcc2wyh32rts324jq62qrgp3l4kygxl</span>
+              </div>
+
+              <div class="donate-actions">
+                <button type="button" class="btn-donate-action btn-donate-crypto-btc" id="btn-copy-btc" onclick="copyToClipboard('bc1qrng39d9zcc2wyh32rts324jq62qrgp3l4kygxl', this, '¡Dirección copiada! ✓', 'Copiar Dirección BTC')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span data-i18n="donateCopyBtc">Copiar Dirección BTC</span>
+                </button>
+              </div>
+
+              <div class="donate-crypto-warning">
+                <span data-i18n="donateCryptoBtcWarn"><strong>AVISO DE SEGURIDAD:</strong> Envía únicamente Bitcoin (BTC) a esta dirección (formato Native SegWit BIP-84). Enviar otros activos resultará en la pérdida definitiva de tus fondos.</span>
+              </div>
+            </div>
+
+            <div class="donate-crypto-panel" data-crypto-panel="eth">
+              <div class="donate-info-box" style="cursor: pointer;" onclick="copyToClipboard('0x201b9A96A7Bd5EE68312655C2d0b56D8CeFED36e', document.getElementById('btn-copy-eth'), '¡Dirección copiada! ✓', 'Copiar Dirección ETH')" title="Clic para copiar dirección">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="donate-info-label" data-i18n="donateCryptoEthLabel">Dirección ETH (Red Ethereum · ERC-20):</span>
+                  <span style="font-size: 0.72rem; color: #a5b4fc; font-weight: 700; letter-spacing: 0.05em;">ERC-20</span>
+                </div>
+                <span class="donate-info-val donate-crypto-address">0x201b9A96A7Bd5EE68312655C2d0b56D8CeFED36e</span>
+              </div>
+
+              <div class="donate-actions">
+                <button type="button" class="btn-donate-action btn-donate-crypto-eth" id="btn-copy-eth" onclick="copyToClipboard('0x201b9A96A7Bd5EE68312655C2d0b56D8CeFED36e', this, '¡Dirección copiada! ✓', 'Copiar Dirección ETH')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span data-i18n="donateCopyEth">Copiar Dirección ETH</span>
+                </button>
+              </div>
+
+              <div class="donate-crypto-warning">
+                <span data-i18n="donateCryptoEthWarn"><strong>AVISO DE SEGURIDAD:</strong> Envía únicamente Ethereum (ETH) a esta dirección (red Ethereum ERC-20). Enviar otros activos resultará en la pérdida definitiva de tus fondos.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="modal-outro" data-i18n="donateFooterNote">
+          💡 Muchas gracias por apoyar la investigación científica independiente y el desarrollo tecnológico latinoamericano.
+        </p>
       </div>
     </div>
   </div>
@@ -884,12 +1073,13 @@
        ========================================================================= -->
   <footer class="site-footer">
     <div class="footer-content">
-      <p>🔊 <strong>Lector de voz &amp; transcripciones Ambystoma Pro</strong> · Desarrollado por <strong>Ambystoma Technologies</strong>.</p>
-      <p style="color: #475569; font-size: 0.75rem;">Contacto: <a href="mailto:ambystomatechnologies@gmail.com" style="color: #64748b; text-decoration: underline;">ambystomatechnologies@gmail.com</a> · 100% procesamiento local en el navegador · Privado y seguro.</p>
+      <p data-i18n="footerLine1">🔊 <strong>Lector de voz &amp; transcripciones Ambystoma Pro</strong> · Desarrollado por <strong>Ambystoma Technologies</strong>.</p>
+      <p style="color: #475569; font-size: 0.75rem;" data-i18n="footerLine2">Contacto: <a href="mailto:contact@ambystomatechnologies.com" style="color: #64748b; text-decoration: underline;">contact@ambystomatechnologies.com</a> · 100% procesamiento local en el navegador · Privado y seguro.</p>
     </div>
   </footer>
 
   <!-- Scripts de la Aplicación -->
+  <script src="js/i18n.js?v=1.3"></script>
   <script src="js/pronunciation.js?v=1.2"></script>
   <script src="js/file-extractors.js?v=1.2"></script>
   <script src="js/tts-engine.js?v=1.2"></script>
