@@ -133,8 +133,8 @@ const VOICE_I18N = {
     donateCryptoEthLabel: "Dirección ETH (Red Ethereum · ERC-20):",
     donateCopyBtc: "Copiar Dirección BTC",
     donateCopyEth: "Copiar Dirección ETH",
-    donateCryptoBtcWarn: "<strong>AVISO DE SEGURIDAD:</strong> Envía únicamente Bitcoin (BTC) a esta dirección (formato Native SegWit BIP-84). Enviar otros activos resultará en la pérdida definitiva de tus fondos.",
-    donateCryptoEthWarn: "<strong>AVISO DE SEGURIDAD:</strong> Envía únicamente Ethereum (ETH) a esta dirección (red Ethereum ERC-20). Enviar otros activos resultará en la pérdida definitiva de tus fondos."
+    donateCryptoBtcWarn: "<strong>AVISO DE SEGURIDAD:</strong> Envía únicamente Bitcoin (BTC) a esta dirección (formato Native SegWit BIP-84). Si no envías con la configuración exacta, los fondos jamás llegarán a destino y se perderán.",
+    donateCryptoEthWarn: "<strong>AVISO DE SEGURIDAD:</strong> Envía únicamente Ethereum (ETH) a esta dirección (red Ethereum ERC-20). Si no envías con la configuración exacta, los fondos jamás llegarán a destino y se perderán."
   },
   en: {
     pageTitle: "Voice Reader & Transcriptions · Ambystoma Technologies · 100% Free",
@@ -265,8 +265,8 @@ const VOICE_I18N = {
     donateCryptoEthLabel: "ETH Address (Ethereum Network · ERC-20):",
     donateCopyBtc: "Copy BTC Address",
     donateCopyEth: "Copy ETH Address",
-    donateCryptoBtcWarn: "<strong>SECURITY WARNING:</strong> Send only Bitcoin (BTC) to this address (Native SegWit BIP-84 format). Sending any other assets will result in permanent loss of your funds.",
-    donateCryptoEthWarn: "<strong>SECURITY WARNING:</strong> Send only Ethereum (ETH) to this address (Ethereum ERC-20 network). Sending any other assets will result in permanent loss of your funds."
+    donateCryptoBtcWarn: "<strong>SECURITY WARNING:</strong> Send only Bitcoin (BTC) to this address (Native SegWit BIP-84 format). If you do not send using the exact configuration, the funds will never reach their destination and will be lost.",
+    donateCryptoEthWarn: "<strong>SECURITY WARNING:</strong> Send only Ethereum (ETH) to this address (Ethereum ERC-20 network). If you do not send using the exact configuration, the funds will never reach their destination and will be lost."
   }
 };
 
