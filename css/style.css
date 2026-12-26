@@ -1686,7 +1686,7 @@ body {
   background: #0f172a !important;
   border: 1px solid rgba(56, 189, 248, 0.3) !important;
   border-radius: 1.25rem !important;
-  max-width: 680px !important;
+  max-width: 740px !important;
   width: 100% !important;
   max-height: 90vh !important;
   display: flex !important;
@@ -1712,7 +1712,7 @@ body {
 .donate-modal-card .donate-card-paypal { border-top: 3px solid #0079C1 !important; }
 .donate-modal-card .donate-card-mp { border-top: 3px solid #00B1EA !important; }
 .donate-modal-card .donate-card-crypto { grid-column: 1 / -1 !important; border-top: 3px solid #f7931a !important; background: rgba(15, 23, 42, 0.85) !important; }
-.donate-modal-card .donate-card-header { display: flex !important; align-items: center !important; gap: 0.85rem !important; }
+.donate-modal-card .donate-card-header { display: flex !important; align-items: center !important; gap: 0.85rem !important; min-height: 46px !important; }
 .donate-modal-card .donate-card-crypto .donate-card-header { justify-content: space-between !important; flex-wrap: wrap !important; }
 .donate-modal-card .donate-card-icon { width: 42px !important; height: 42px !important; border-radius: 10px !important; display: flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; }
 .donate-modal-card .donate-card-paypal .donate-card-icon { background: rgba(0, 121, 193, 0.16) !important; color: #38bdf8 !important; border: 1px solid rgba(0, 121, 193, 0.32) !important; }
@@ -1721,10 +1721,13 @@ body {
 .donate-modal-card .donate-card-region { display: block !important; font-size: 0.72rem !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.08em !important; color: #38bdf8 !important; margin-bottom: 0.15rem !important; }
 .donate-modal-card .donate-card-title { font-size: 1.1rem !important; font-weight: 700 !important; color: #ffffff !important; margin: 0 !important; }
 .donate-modal-card .donate-info-box { background: rgba(2, 6, 23, 0.65) !important; border: 1px solid rgba(255, 255, 255, 0.07) !important; border-radius: 0.75rem !important; padding: 0.85rem 1rem !important; display: flex !important; flex-direction: column !important; gap: 0.35rem !important; }
+.donate-modal-card .donate-card-paypal .donate-info-box,
+.donate-modal-card .donate-card-mp .donate-info-box { flex: 1 !important; }
+.donate-modal-card .donate-info-note { font-size: 0.78rem !important; color: #94a3b8 !important; line-height: 1.45 !important; margin: 0.2rem 0 0 !important; }
 .donate-modal-card .donate-info-label { font-size: 0.72rem !important; color: #94a3b8 !important; text-transform: uppercase !important; letter-spacing: 0.05em !important; font-weight: 600 !important; }
 .donate-modal-card .donate-info-val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; font-size: 0.92rem !important; color: #f1f5f9 !important; font-weight: 700 !important; word-break: break-all !important; }
-.donate-modal-card .donate-actions { display: flex !important; gap: 0.65rem !important; margin-top: auto !important; }
-.donate-modal-card .btn-donate-action { flex: 1 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 0.45rem !important; padding: 0.6rem 0.85rem !important; border-radius: 0.6rem !important; font-size: 0.82rem !important; font-weight: 600 !important; font-family: inherit !important; cursor: pointer !important; text-decoration: none !important; transition: all 0.2s ease !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; }
+.donate-modal-card .donate-actions { display: flex !important; gap: 0.65rem !important; margin-top: auto !important; flex-wrap: wrap !important; }
+.donate-modal-card .btn-donate-action { flex: 1 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 0.4rem !important; padding: 0.6rem 0.65rem !important; border-radius: 0.6rem !important; font-size: 0.8rem !important; font-weight: 600 !important; font-family: inherit !important; cursor: pointer !important; text-decoration: none !important; white-space: nowrap !important; transition: all 0.2s ease !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; }
 .donate-modal-card .btn-donate-action:hover { background: rgba(255, 255, 255, 0.14) !important; border-color: rgba(255, 255, 255, 0.3) !important; transform: translateY(-1px) !important; }
 .donate-modal-card .btn-donate-action.copied { background: rgba(34, 197, 94, 0.22) !important; border-color: #22c55e !important; color: #4ade80 !important; }
 .donate-modal-card .btn-donate-primary-link { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important; border: 1px solid #38bdf8 !important; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25) !important; }
